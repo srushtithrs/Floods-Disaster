@@ -30,7 +30,7 @@ export function OfflineProvider({ children }) {
   }, []);
 
   const syncQueue = useCallback(async () => {
-    const token = localStorage.getItem("resqlink_token");
+    const token = sessionStorage.getItem("resqlink_token");
     if (!navigator.onLine || !token || queue.length === 0 || syncing) return 0;
 
     setSyncing(true);

@@ -392,28 +392,65 @@ export default function Home() {
         )}
       </section>
 
-      {/* 5. Why Choose ResQLink? (About Us) */}
-      <section id="about" className="border-t border-white/10 bg-[#10243B]/45 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
+      {/* 5. About ResQLink & Why Choose Us */}
+      <section id="about" className="relative overflow-hidden border-t border-white/10 bg-[#10243B]/45 py-20">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#FF6B35]/10 blur-3xl resq-glow-orb" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="text-center max-w-3xl mx-auto space-y-3 resq-slide-up">
             <span className="text-xs font-bold uppercase tracking-widest text-[#FF6B35]">
-              About Us
+              About ResQLink
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
               Why Choose ResQLink?
             </h2>
-            <p className="text-sm sm:text-base text-slate-300">
-              Engineered to eliminate communication gaps and speed up life-saving relief delivery.
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              During floods, earthquakes, landslides, and fires, communication delays cost lives.
+              ResQLink unifies SOS reporting, live GPS mapping, AI triage, verified volunteers, and
+              transparent aid logistics into one rapid-response platform.
             </p>
           </div>
 
+          {/* Problem vs Solution + Mission Highlights */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="resq-glass-card rounded-2xl p-6 space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B35]">
+                The Challenge We Solve
+              </span>
+              <h3 className="text-xl font-display font-bold text-white">
+                Eliminating Fragmented Disaster Response
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Affected citizens often struggle to reach rescue teams while volunteers, NGOs, and
+                donors operate in disconnected groups without real-time visibility into urgent
+                locations or relief stock shortages.
+              </p>
+            </div>
+
+            <div className="resq-glass-card rounded-2xl p-6 space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                Our Architecture
+              </span>
+              <h3 className="text-xl font-display font-bold text-white">
+                Centralized Coordination from SOS to Recovery
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Built with React, Leaflet OpenStreetMap, Socket.IO real-time messaging, AI priority
+                classification, multilingual support (English, Kannada, Hindi), and offline SOS
+                queuing so help remains reachable even during weak connectivity.
+              </p>
+            </div>
+          </div>
+
+          {/* 4 Core Pillars */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {WHY_RESQLINK.map((feat) => {
+            {WHY_RESQLINK.map((feat, idx) => {
               const Icon = feat.icon;
               return (
                 <div
                   key={feat.title}
-                  className="resq-glass-card rounded-2xl p-6 space-y-3"
+                  style={{ animationDelay: `${idx * 0.1}s` }}
+                  className="resq-glass-card resq-slide-up rounded-2xl p-6 space-y-3"
                 >
                   <div className="w-11 h-11 rounded-xl bg-[#FF6B35]/15 border border-[#FF6B35]/30 flex items-center justify-center text-[#FF6B35]">
                     <Icon className="w-5 h-5" />
@@ -423,6 +460,35 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Animated End-to-End Rescue Workflow Strip */}
+          <div className="rounded-3xl border border-white/10 bg-[#071426]/80 p-6 sm:p-8 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-lg font-display font-bold text-white">
+                End-to-End Coordinated Rescue Lifecycle
+              </h3>
+              <span className="text-xs text-[#FF6B35] font-semibold">
+                Human-Verified Dispatch Guarantee
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { step: "01", title: "SOS + GPS Submitted", text: "Citizen submits SOS via form, Voice SOS, or offline queue." },
+                { step: "02", title: "AI Triage & Verify", text: "AI suggests severity while coordinators verify authenticity." },
+                { step: "03", title: "Smart Volunteer Match", text: "Nearest verified responder is matched by skills & distance." },
+                { step: "04", title: "Rescue & Relief Audit", text: "Real-time chat, safe zone routing & transparent stock logs." }
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-white/10 bg-[#10243B]/60 p-4 space-y-1.5 hover:border-[#FF6B35]/50 transition transform hover:-translate-y-1"
+                >
+                  <span className="text-xs font-bold text-[#FF6B35]">STEP {item.step}</span>
+                  <p className="text-sm font-bold text-white">{item.title}</p>
+                  <p className="text-xs text-slate-300 leading-relaxed">{item.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

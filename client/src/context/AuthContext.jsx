@@ -4,13 +4,17 @@ import api, { SOCKET_URL } from "../services/api";
 
 const AuthContext = createContext(null);
 
+// Clear any legacy persistent tokens so fresh browser opens always start at Login
+localStorage.removeItem("resqlink_token");
+localStorage.removeItem("resqlink_user");
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("resqlink_user");
+    const saved = sessionStorage.getItem("resqlink_user");
     return saved ? JSON.parse(saved) : null;
   });
-  const [token, setToken] = useState(() => localStorage.getItem("resqlink_token"));
-  const [loading, setLoading] = useState(Boolean(localStorage.getItem("resqlink_token")));
+  const [token, setToken] = useState(() => sessionStorage.getItem("resqlink_token"));
+  const [loading, setLoading] = useState(Boolean(sessionStorage.getItem("resqlink_token")));
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
@@ -25,12 +29,12 @@ export function AuthProvider({ children }) {
       .then((res) => {
         if (!active) return;
         setUser(res.data.user);
-        localStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
+        sessionStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
       })
       .catch(() => {
         if (!active) return;
-        localStorage.removeItem("resqlink_token");
-        localStorage.removeItem("resqlink_user");
+        sessionStorage.removeItem("resqlink_token");
+        sessionStorage.removeItem("resqlink_user");
         setToken(null);
         setUser(null);
       })
@@ -65,8 +69,8 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const res = await api.post("/auth/login", { email, password });
-    localStorage.setItem("resqlink_token", res.data.token);
-    localStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
+    sessionStorage.setItem("resqlink_token", res.data.token);
+    sessionStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
     setToken(res.data.token);
     setUser(res.data.user);
     return res.data.user;
@@ -74,16 +78,16 @@ export function AuthProvider({ children }) {
 
   const register = async (payload) => {
     const res = await api.post("/auth/register", payload);
-    localStorage.setItem("resqlink_token", res.data.token);
-    localStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
+    sessionStorage.setItem("resqlink_token", res.data.token);
+    sessionStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
     setToken(res.data.token);
     setUser(res.data.user);
     return res.data.user;
   };
 
   const logout = () => {
-    localStorage.removeItem("resqlink_token");
-    localStorage.removeItem("resqlink_user");
+    sessionStorage.removeItem("resqlink_token");
+    sessionStorage.removeItem("resqlink_user");
     setToken(null);
     setUser(null);
   };
@@ -92,7 +96,7 @@ export function AuthProvider({ children }) {
     if (!token) return;
     const res = await api.get("/auth/me");
     setUser(res.data.user);
-    localStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
+    sessionStorage.setItem("resqlink_user", JSON.stringify(res.data.user));
   };
 
   return (

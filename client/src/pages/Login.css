@@ -1,0 +1,104 @@
+@keyframes loginKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes loginCardEntrance {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translateY(26px) rotateX(4deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.login-bg-photo {
+  animation: loginKenBurns 22s ease-in-out infinite;
+}
+
+.login-card-enter {
+  animation: loginCardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.login-radar-ring {
+  animation: radarPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.login-radar-ring-delay {
+  animation: radarPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: 1.4s;
+}
+
+.login-float-a {
+  animation: floatBadge 5.5s ease-in-out infinite;
+}
+
+.login-float-b {
+  animation: floatBadge 6.8s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+.login-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: none;
+}
+
+.login-shimmer-btn:hover::after {
+  animation: shimmerSweep 0.85s ease forwards;
+}

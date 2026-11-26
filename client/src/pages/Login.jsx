@@ -8,12 +8,15 @@ import {
   KeyRound,
   Lock,
   Mail,
+  MapPin,
+  Radio,
   ShieldAlert,
   ShieldCheck,
   Users
 } from "lucide-react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import "./Login.css";
 
 const ROLE_TABS = [
   { id: "affected", label: "Citizen", icon: AlertTriangle, subtitle: "SOS requests & shelter status" },
@@ -44,15 +47,12 @@ export default function Login() {
   const activeTab = ROLE_TABS.find((t) => t.id === selectedRole) || ROLE_TABS[0];
   const ActiveIcon = activeTab.icon;
 
-  const redirectAfterLogin = (verifiedRole) => {
-    if (returnTo && returnTo !== "/login") {
+  const redirectAfterLogin = () => {
+    if (returnTo && returnTo !== "/login" && returnTo !== "/register") {
       navigate(returnTo, { replace: true });
       return;
     }
-    if (verifiedRole === "admin") navigate("/admin");
-    else if (verifiedRole === "volunteer") navigate("/volunteer");
-    else if (verifiedRole === "donor") navigate("/donations");
-    else navigate("/dashboard");
+    navigate("/", { replace: true });
   };
 
   const handleSubmit = async (e) => {
@@ -92,30 +92,74 @@ export default function Login() {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 px-4 py-12 text-slate-900">
-      {/* 3D Perspective Command Grid & Glass Depth Backdrop */}
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#071426] px-4 py-12 text-slate-900">
+      {/* Animated Disaster Rescue Background Image */}
+      <img
+        src="/login-rescue.jpg"
+        alt="Emergency helicopter, flood rescue boats, and disaster relief responders"
+        className="login-bg-photo pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-70"
+      />
+
+      {/* Atmospheric Blue + Twilight Gradient Overlay & 3D Grid */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#071426]/80 via-[#0c2647]/60 to-blue-900/70" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute inset-x-0 -bottom-24 h-[65%] opacity-35"
+          className="absolute inset-x-0 -bottom-24 h-[55%] opacity-25"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(37,99,235,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.22) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(56,189,248,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.35) 1px, transparent 1px)",
             backgroundSize: "44px 44px",
             transform: "perspective(900px) rotateX(62deg) scale(1.35)",
             transformOrigin: "bottom center"
           }}
         />
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400/25 blur-3xl" />
-        <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-sky-400/25 blur-3xl" />
-        <div className="absolute -bottom-20 left-1/3 w-80 h-80 rounded-full bg-indigo-400/20 blur-3xl" />
+      </div>
+
+      {/* Floating Ambient Rescue Telemetry Badges */}
+      <div className="hidden lg:flex login-float-a pointer-events-none absolute top-10 left-10 items-center gap-2.5 rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md px-4 py-2.5 text-white shadow-xl">
+        <Radio className="w-4 h-4 text-sky-300 animate-pulse" />
+        <div className="text-xs">
+          <p className="font-bold leading-tight">24/7 Command Network</p>
+          <p className="text-[11px] text-sky-100/80">Live SOS &amp; Field Dispatch</p>
+        </div>
+      </div>
+
+      <div className="hidden lg:flex login-float-b pointer-events-none absolute bottom-10 right-10 items-center gap-2.5 rounded-2xl border border-white/25 bg-white/15 backdrop-blur-md px-4 py-2.5 text-white shadow-xl">
+        <MapPin className="w-4 h-4 text-orange-300" />
+        <div className="text-xs">
+          <p className="font-bold leading-tight">Verified Safe Zones</p>
+          <p className="text-[11px] text-sky-100/80">GPS Relief &amp; Hospital Routing</p>
+        </div>
       </div>
 
       {/* Minimal Centered 3D Glass Card */}
-      <div className="relative w-full max-w-md rounded-3xl border border-white/80 bg-white/80 backdrop-blur-2xl p-7 sm:p-8 space-y-6 shadow-[0_25px_70px_-15px_rgba(37,99,235,0.28),0_0_0_1px_rgba(191,219,254,0.8)]">
-        {/* Header */}
+      <div className="login-card-enter relative w-full max-w-md rounded-3xl border border-white/75 bg-white/88 backdrop-blur-2xl p-7 sm:p-8 space-y-5 shadow-[0_30px_80px_-15px_rgba(15,23,42,0.65),0_0_0_1px_rgba(191,219,254,0.85)]">
+        {/* Mini Disaster Relief Visual Banner */}
+        <div className="relative h-24 rounded-2xl overflow-hidden border border-blue-100 shadow-inner">
+          <img
+            src="/hero-rescue.jpg"
+            alt="ResQLink Disaster Response"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-900/45 to-transparent flex items-end justify-between px-4 py-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
+              ResQLink Relief Portal
+            </span>
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+              Online
+            </span>
+          </div>
+        </div>
+
+        {/* Header with Pulsing Radar Beacon */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-blue-600/30">
-            <ShieldAlert className="w-6 h-6" />
+          <div className="relative w-12 h-12 mx-auto flex items-center justify-center">
+            <span className="login-radar-ring absolute inset-0 rounded-2xl bg-blue-500/40" />
+            <span className="login-radar-ring-delay absolute inset-0 rounded-2xl bg-sky-400/35" />
+            <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-blue-600/35">
+              <ShieldAlert className="w-6 h-6" />
+            </div>
           </div>
           <h1 className="text-2xl font-display font-bold text-slate-900 tracking-tight">
             {showRecover ? "Password Recovery" : "ResQLink Command Sign In"}
@@ -137,10 +181,10 @@ export default function Login() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedRole(tab.id)}
-                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold transition ${
+                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-semibold transition-all duration-200 ${
                     isSelected
-                      ? "bg-gradient-to-b from-blue-600 to-blue-700 text-white shadow-md shadow-blue-600/25"
-                      : "text-slate-600 hover:text-blue-700 hover:bg-white/70"
+                      ? "bg-gradient-to-b from-blue-600 to-blue-700 text-white shadow-md shadow-blue-600/25 scale-[1.03]"
+                      : "text-slate-600 hover:text-blue-700 hover:bg-white/80"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -176,7 +220,7 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@resqlink.org"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/90 border border-blue-200/80 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/95 border border-blue-200/80 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition"
                 />
               </div>
             </div>
@@ -193,7 +237,7 @@ export default function Login() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-white/90 border border-blue-200/80 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                  className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-white/95 border border-blue-200/80 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition"
                 />
                 <button
                   type="button"
@@ -229,7 +273,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-blue-600 to-sky-500 hover:brightness-105 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition transform active:scale-[0.99] disabled:opacity-60"
+              className="login-shimmer-btn w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-blue-600 to-sky-500 hover:brightness-105 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition transform active:scale-[0.99] disabled:opacity-60"
             >
               {loading ? "Authenticating..." : `Sign In as ${activeTab.label}`}
             </button>
